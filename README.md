@@ -23,3 +23,6 @@ This project focuses on understanding audio processing using ALSA.
 
 #### `ui` folder
 * `ui_events.c`: LVGL UI event functions that invoke the registered callbacks.
+
+#### `images` folder
+* Copy images to `/tmp/` on the Raspberry Pi 5 target before running the application.
