@@ -1,2 +1,25 @@
 # AudioPlayer
 Embedded C/C++ audio player for QNX 8.0 (ARM64 / Raspberry Pi 5) with an LVGL graphical interface and ALSA audio.
+It integrates source/device management, volume control, audio dump recording, and track control.
+This project focuses on understanding audio processing using ALSA.
+
+### Project Structure
+
+#### `include` folder
+* `IAudioDevice.h`: Defines the base C++ interface contract that every audio device must implement.
+* `AudioDeviceTONE.h`: Singleton audio tone device that generates Sine, Square, and Sawtooth waveforms.
+* `AudioDeviceAUX.h`: Singleton auxiliary audio device that delegates buffer filling to `CaptureDriver`.
+* `PlaybackDriver.h`: Responsible for ALSA audio playback (`SND_PCM_STREAM_PLAYBACK`), volume control, and audio device callbacks.
+* `CaptureDriver.h`: Singleton responsible for ALSA audio capture (`SND_PCM_STREAM_CAPTURE`).
+* `DeviceManager.h`: Singleton that centralizes registered audio devices wrapped as `PlaybackDriver` instances.
+* `ui_callback_events.h`: Exposes callback registration and invocation functions for play/pause, prev/next, device selection, audio dump recording, and volume updates.
+* `config.h`: Defines global display resolution, ALSA audio parameters, and volume parameters.
+* `png_to_dsc.h`: Decodes PNG files via `libpng` into an LVGL-compatible image descriptor.
+* `main.h`: Includes the headers of the main components.
+
+#### `src` folder
+* `audioPlayer.cpp`: Main application that initializes the program.
+* `ui_callback_events.c`: Implements the C callback registration/invocation functions and applies initial UI defaults.
+
+#### `ui` folder
+* `ui_events.c`: LVGL UI event functions that invoke the registered callbacks.
