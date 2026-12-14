@@ -3,6 +3,8 @@ Embedded C/C++ audio player for QNX 8.0 (ARM64 / Raspberry Pi 5) with an LVGL gr
 It integrates source/device management, volume control, audio dump recording, and track control.
 This project focuses on understanding audio processing using ALSA.
 
+![AudioPlayer running on Raspberry Pi 5 and QNX 8.0](Docs/audioPlayer.png)
+
 ### Project Structure
 
 #### `include` folder
@@ -26,3 +28,6 @@ This project focuses on understanding audio processing using ALSA.
 
 #### `images` folder
 * Copy images to `/tmp/` on the Raspberry Pi 5 target before running the application.
+
+### Hardware connection diagram
+![Hardware setup](Docs/Audio%20capture%20-%20Hardware.png)
